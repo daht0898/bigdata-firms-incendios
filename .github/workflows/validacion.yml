@@ -1,0 +1,39 @@
+name: Validacion MVP v1.0
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Instalar dependencias del modelo
+        run: python -m pip install -r requirements-mlops.txt
+      - name: Validar modelo publicado
+        env:
+          SPARK_LOCAL_IP: 127.0.0.1
+        run: python tests/verificar_modelo_v1.py
+      - name: Generar claves temporales de CI
+        run: |
+          python - <<'PYENV'
+          import secrets
+          from pathlib import Path
+          nombres = ['FIRMS_KEY_DEMO', 'FIRMS_KEY_A', 'FIRMS_KEY_B', 'FIRMS_KEY_ADMIN']
+          Path('.env').write_text(''.join(n + '=' + secrets.token_hex(24) + '\n' for n in nombres) + 'FIRMS_AMBIENTE=ci-v1.0\n')
+          Path('.env').chmod(0o600)
+          PYENV
+      - name: Iniciar servicios
+        run: docker compose up --build -d --wait
+      - name: Validar API
+        run: python tests/verificar_api_v1.py
+      - name: Detener servicios
+        if: always()
+        run: docker compose down

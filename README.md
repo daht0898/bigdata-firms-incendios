@@ -255,3 +255,60 @@ y no sustituye el modelo original del dashboard.
 
 v0.2 - Prototipo avanzado del segundo parcial.
 
+## Actualización MVP v1.0 - Tercer parcial
+
+### Mejoras implementadas
+
+- Pipeline MLOps automatizado.
+- Versionado de datos y modelos mediante SHA-256 e identificadores.
+- Evaluación independiente de entrenamiento, validación y prueba.
+- Compuerta automática de aceptación y rechazo.
+- Monitoreo retrospectivo de deriva.
+- Publicación automatizada de resultados.
+- Autenticación de API mediante claves.
+- Panel administrativo.
+- Monitoreo FinOps.
+- Facturación y conciliación para dos clientes de prueba.
+- Pruebas de estrés con 5, 20 y 50 usuarios concurrentes.
+- Pruebas automatizadas mediante GitHub Actions.
+- Despliegue temporal mediante Caddy y Cloudflare Tunnel.
+
+### Resultados del modelo
+
+- Detecciones procesadas: 934,712.
+- Algoritmo: K-Means.
+- Número de agrupamientos: 3.
+- Silhouette de validación: 0.4944.
+- Silhouette de prueba: 0.5271.
+- Línea base K=2: 0.4713.
+
+### Ejecución
+
+Configurar las claves privadas en el archivo .env.
+
+Ejecutar:
+
+    docker compose up --build -d --wait
+
+Dashboard: http://localhost:8502
+
+API: http://localhost:8001
+
+### Validación
+
+    python tests/verificar_api_v1.py
+    python tests/verificar_modelo_v1.py
+
+### Limitaciones
+
+El sistema analiza detecciones históricas y no predice
+incendios futuros. Los costos FinOps son estimaciones,
+no facturas reales.
+
+El despliegue externo es temporal y depende de la
+disponibilidad del equipo anfitrión.
+
+Las pruebas de estrés se realizaron localmente.
+
+Las evidencias se encuentran en report/evidencias/.
+

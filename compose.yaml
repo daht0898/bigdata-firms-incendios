@@ -1,11 +1,22 @@
 services:
   api:
     build: .
+    labels:
+      proyecto: BigData-FIRMS
+      ambiente: ${FIRMS_AMBIENTE:-local-v1.0}
+      componente: FastAPI
     command: ["sh", "-c", "(test -f /app/data/firms.sqlite3 || python -m api.importar_datos) && exec python -m uvicorn api.main:app --host 0.0.0.0 --port 8000"]
     ports:
       - "127.0.0.1:8001:8000"
     volumes:
       - ./data:/app/data
+      - ./report/evidencias:/app/report/evidencias:ro
+    environment:
+      FIRMS_KEY_DEMO: ${FIRMS_KEY_DEMO:?Falta FIRMS_KEY_DEMO}
+      FIRMS_KEY_A: ${FIRMS_KEY_A:?Falta FIRMS_KEY_A}
+      FIRMS_KEY_B: ${FIRMS_KEY_B:?Falta FIRMS_KEY_B}
+      FIRMS_KEY_ADMIN: ${FIRMS_KEY_ADMIN:?Falta FIRMS_KEY_ADMIN}
+      FIRMS_AMBIENTE: ${FIRMS_AMBIENTE:-local-v1.0}
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
       interval: 5s
@@ -14,6 +25,10 @@ services:
 
   dashboard:
     build: .
+    labels:
+      proyecto: BigData-FIRMS
+      ambiente: ${FIRMS_AMBIENTE:-local-v1.0}
+      componente: Streamlit
     command: python -m streamlit run dashboard/app_api.py --server.address=0.0.0.0 --server.port=8501 --server.headless=true
     ports:
       - "127.0.0.1:8502:8501"
@@ -21,6 +36,14 @@ services:
       - ./data:/app/data:ro
     environment:
       API_BASE_URL: http://api:8000
+      FIRMS_KEY_DEMO: ${FIRMS_KEY_DEMO:?Falta FIRMS_KEY_DEMO}
     depends_on:
       api:
         condition: service_healthy
+
+networks:
+  default:
+    labels:
+      proyecto: BigData-FIRMS
+      ambiente: ${FIRMS_AMBIENTE:-local-v1.0}
+      componente: red

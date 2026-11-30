@@ -1,0 +1,15 @@
+{
+    "k": 3,
+    "k_base": 2,
+    "seed": 42,
+    "muestra": 0.03,
+    "umbral_silhouette": 0.40,
+    "columnas": [
+        "latitude",
+        "longitude",
+        "brightness",
+        "frp",
+        "confidence_num",
+        "daynight_num"
+    ]
+}

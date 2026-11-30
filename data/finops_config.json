@@ -1,0 +1,14 @@
+{
+  "cpu_usd_seg": 2.4e-05,
+  "ram_usd_gib_seg": 2.5e-06,
+  "solicitud_usd": 4e-07,
+  "vcpu": 1,
+  "ram_gib": 0.5,
+  "mxn_por_usd": 18.6285,
+  "presupuesto_mxn": 3900,
+  "umbral_presupuesto": 0.8,
+  "costo_integral_presupuestado_mxn": 3,
+  "tarifa_adicional_mxn": 10,
+  "costo_unitario_v02_mxn": 5.449e-05,
+  "fuente": "Supuestos de referencia del PI2, Cloud Run us-central1, sin nivel gratuito; no son tarifas verificadas para el dia actual"
+}

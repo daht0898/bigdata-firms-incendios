@@ -1,0 +1,28 @@
+{
+    "version_modelo": "20261130_025446_102109",
+    "version_spark": "4.0.4",
+    "hash_dataset": "4a43cc76c728e968d1708127057d58c60a5dbc368d7e71fa914bbeb7176bf64b",
+    "registros_totales": 934712,
+    "entrenamiento": 19794,
+    "validacion": 4113,
+    "prueba": 4161,
+    "configuracion": {
+        "k": 3,
+        "k_base": 2,
+        "seed": 42,
+        "muestra": 0.03,
+        "umbral_silhouette": 1.01,
+        "columnas": [
+            "latitude",
+            "longitude",
+            "brightness",
+            "frp",
+            "confidence_num",
+            "daynight_num"
+        ]
+    },
+    "silhouette_validacion": 0.4944354342820682,
+    "aceptado": false,
+    "despliegue_bloqueado": true,
+    "mensaje_publicacion": "DESPLIEGUE BLOQUEADO: modelo rechazado"
+}

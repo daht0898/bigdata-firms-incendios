@@ -1,0 +1,78 @@
+{
+  "fecha_utc": "2026-11-30T02:53:08.292770+00:00",
+  "url": "http://localhost:8001",
+  "endpoint": "/api/clusters",
+  "ambiente": "local-v1.0",
+  "modelo_activo": "20261130_022242_885179",
+  "version_api": "1.0",
+  "identidad": "administrador (no facturable)",
+  "total_peticiones": 4400,
+  "niveles": [
+    {
+      "concurrencia": 5,
+      "peticiones": 1000,
+      "exitosas": 1000,
+      "errores": 0,
+      "tasa_error_pct": 0.0,
+      "duracion_s": 24.177,
+      "peticiones_s": 41.362,
+      "exitosas_s": 41.362,
+      "p50_ms": 102.422,
+      "p95_ms": 214.284,
+      "p99_ms": 893.423,
+      "p50_api_ms": 22.363,
+      "p95_api_ms": 122.23,
+      "p99_api_ms": 834.611,
+      "codigos_http": {
+        "200": 1000
+      },
+      "cumple_exito_98_pct": true
+    },
+    {
+      "concurrencia": 20,
+      "peticiones": 1000,
+      "exitosas": 1000,
+      "errores": 0,
+      "tasa_error_pct": 0.0,
+      "duracion_s": 24.82,
+      "peticiones_s": 40.29,
+      "exitosas_s": 40.29,
+      "p50_ms": 380.316,
+      "p95_ms": 1215.239,
+      "p99_ms": 2390.212,
+      "p50_api_ms": 168.812,
+      "p95_api_ms": 937.666,
+      "p99_api_ms": 2132.404,
+      "codigos_http": {
+        "200": 1000
+      },
+      "cumple_exito_98_pct": true
+    },
+    {
+      "concurrencia": 50,
+      "peticiones": 2400,
+      "exitosas": 2400,
+      "errores": 0,
+      "tasa_error_pct": 0.0,
+      "duracion_s": 56.309,
+      "peticiones_s": 42.622,
+      "exitosas_s": 42.622,
+      "p50_ms": 1050.226,
+      "p95_ms": 2150.325,
+      "p99_ms": 4403.175,
+      "p50_api_ms": 506.634,
+      "p95_api_ms": 1613.526,
+      "p99_api_ms": 3790.324,
+      "codigos_http": {
+        "200": 2400
+      },
+      "cumple_exito_98_pct": true
+    }
+  ],
+  "saturacion_observada": {
+    "concurrencia": 20,
+    "criterio": "rendimiento exitoso aumenta <=5% y p95 aumenta >=50% frente al nivel previo (heuristica)"
+  },
+  "nota": "Percentiles de solicitudes exitosas; 98% es referencia de exito HTTP, no disponibilidad mensual. Saturacion es indicio dentro de niveles ensayados; no prueba capacidad maxima. Comparar latencia cliente con v0.2; no existia meta numerica de latencia.",
+  "csv": "estres_v1_20261130_025122_968121.csv"
+}

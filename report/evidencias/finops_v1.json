@@ -1,0 +1,100 @@
+{
+  "fecha_generacion": "2026-11-30T02:55:00.306901+00:00",
+  "mes": "2026-11",
+  "ambiente": "local-v1.0",
+  "supuestos": {
+    "cpu_usd_seg": 2.4e-05,
+    "ram_usd_gib_seg": 2.5e-06,
+    "solicitud_usd": 4e-07,
+    "vcpu": 1,
+    "ram_gib": 0.5,
+    "mxn_por_usd": 18.6285,
+    "presupuesto_mxn": 3900,
+    "umbral_presupuesto": 0.8,
+    "costo_integral_presupuestado_mxn": 3,
+    "tarifa_adicional_mxn": 10,
+    "costo_unitario_v02_mxn": 5.449e-05,
+    "fuente": "Supuestos de referencia del PI2, Cloud Run us-central1, sin nivel gratuito; no son tarifas verificadas para el dia actual"
+  },
+  "peticiones_mes": 4696,
+  "consultas_facturables_mes": 276,
+  "api_hoy_estimado_mxn": 1.0637371812374874,
+  "api_mes_estimado_mxn": 1.0637371812374874,
+  "costo_unitario_facturable_mxn": 0.003854120221874954,
+  "comparacion_clusters": {
+    "peticiones_exitosas": 4665,
+    "latencia_interna_promedio_ms": 410.3138038585209,
+    "costo_estimado_v1_mxn": 0.00022762269971061095,
+    "costo_estimado_v02_mxn": 5.449e-05,
+    "variacion_pct": 317.73297799708376
+  },
+  "presupuesto_mxn": 3900,
+  "umbral_alerta_mxn": 3120.0,
+  "gasto_real_registrado_mes_mxn": null,
+  "alerta_presupuesto": false,
+  "componentes": [
+    {
+      "proyecto": "BigData-FIRMS",
+      "ambiente": "local-v1.0",
+      "componente": "FastAPI",
+      "estimado_hoy_mxn": 1.0637371812374874,
+      "estimado_mes_mxn": 1.0637371812374874,
+      "real_hoy_mxn": null,
+      "real_mes_registrado_mxn": null,
+      "cobertura_real": "Sin medicion"
+    },
+    {
+      "proyecto": "BigData-FIRMS",
+      "ambiente": "local-v1.0",
+      "componente": "PySpark/entrenamiento",
+      "estimado_hoy_mxn": null,
+      "estimado_mes_mxn": null,
+      "real_hoy_mxn": null,
+      "real_mes_registrado_mxn": null,
+      "cobertura_real": "Sin medicion"
+    },
+    {
+      "proyecto": "BigData-FIRMS",
+      "ambiente": "local-v1.0",
+      "componente": "SQLite/almacenamiento",
+      "estimado_hoy_mxn": null,
+      "estimado_mes_mxn": null,
+      "real_hoy_mxn": null,
+      "real_mes_registrado_mxn": null,
+      "cobertura_real": "Sin medicion"
+    },
+    {
+      "proyecto": "BigData-FIRMS",
+      "ambiente": "local-v1.0",
+      "componente": "Streamlit",
+      "estimado_hoy_mxn": null,
+      "estimado_mes_mxn": null,
+      "real_hoy_mxn": null,
+      "real_mes_registrado_mxn": null,
+      "cobertura_real": "Sin medicion"
+    },
+    {
+      "proyecto": "BigData-FIRMS",
+      "ambiente": "local-v1.0",
+      "componente": "red",
+      "estimado_hoy_mxn": null,
+      "estimado_mes_mxn": null,
+      "real_hoy_mxn": null,
+      "real_mes_registrado_mxn": null,
+      "cobertura_real": "Sin medicion"
+    }
+  ],
+  "costos_diarios_api": [
+    {
+      "fecha": "2026-11-30",
+      "proyecto": "BigData-FIRMS",
+      "ambiente": "local-v1.0",
+      "componente": "FastAPI",
+      "peticiones": 4696,
+      "facturables": 276,
+      "estimado_mxn": 1.0637371812374874
+    }
+  ],
+  "gastos_reales_diarios": [],
+  "limitacion": "Costos Cloud Run de referencia sobre latencia interna medida; no representan factura, ni costo integral. El modelo por peticion no refleja facturacion por instancia ni concurrencia. Los gastos reales sin evidencia se reportan como no disponibles. La alerta solo cubre importes conocidos; no acredita cumplimiento del presupuesto total."
+}

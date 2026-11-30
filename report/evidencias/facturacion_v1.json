@@ -1,0 +1,34 @@
+[
+  {
+    "cliente": "cliente_a",
+    "mes": "2026-11",
+    "consultas_realizadas": 110,
+    "consultas_incluidas": 100,
+    "consultas_adicionales": 10,
+    "tarifa_base_mxn": 7900,
+    "precio_consulta_extra_mxn": 10,
+    "total_mxn": 8000,
+    "tipo": "Estado de cuenta de prueba (sin cobro real)",
+    "consultas_registradas_bd": 110,
+    "consultas_nuevas": 110,
+    "conciliacion_correcta": true,
+    "incremento_correcto": true,
+    "importe_correcto": true
+  },
+  {
+    "cliente": "cliente_b",
+    "mes": "2026-11",
+    "consultas_realizadas": 150,
+    "consultas_incluidas": 100,
+    "consultas_adicionales": 50,
+    "tarifa_base_mxn": 7900,
+    "precio_consulta_extra_mxn": 10,
+    "total_mxn": 8400,
+    "tipo": "Estado de cuenta de prueba (sin cobro real)",
+    "consultas_registradas_bd": 150,
+    "consultas_nuevas": 150,
+    "conciliacion_correcta": true,
+    "incremento_correcto": true,
+    "importe_correcto": true
+  }
+]

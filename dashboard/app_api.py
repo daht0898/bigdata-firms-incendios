@@ -1,4 +1,5 @@
 import os
+import json
 import pandas as pd
 import requests
 import streamlit as st
@@ -22,7 +23,7 @@ def cargar_api(ruta, es_lista=True):
     try:
         respuesta = requests.get(
             os.getenv("API_BASE_URL", "http://127.0.0.1:8000") + ruta,
-            headers={"X-Client-ID": "cliente_demo"},
+            headers={"X-API-Key": os.getenv("FIRMS_KEY_DEMO", "")},
             timeout=30
         )
 
@@ -65,7 +66,7 @@ col1.metric("Total de detecciones", f"{total_incendios:,}")
 col2.metric("Fecha inicial", str(fecha_inicio))
 col3.metric("Fecha final", str(fecha_fin))
 col4.metric("FRP promedio", f"{frp_promedio:.2f}")
-col5.metric("Silhouette", f"{silhouette:.4f}")
+col5.metric("Silhouette (prueba)", f"{silhouette:.4f}")
 
 st.divider()
 
@@ -123,7 +124,7 @@ st.subheader("Modelo K-Means y niveles de riesgo")
 
 st.write(
     "El modelo agrupó las detecciones en 3 clusters usando latitud, longitud, brillo, FRP, confianza y periodo día/noche. "
-    "Después se asignó un nivel de riesgo según el promedio de FRP, brillo térmico y concentración de detecciones."
+    "Los niveles Alto, Medio y Bajo son etiquetas exploratorias ordenadas por FRP promedio; no representan probabilidades de incendios futuros."
 )
 
 st.dataframe(clusters, width="stretch")
@@ -217,3 +218,57 @@ st.subheader("Zonas aproximadas con más detecciones")
 st.dataframe(zonas, width="stretch")
 
 st.caption("Proyecto final de Big Data | NASA FIRMS + PySpark + SparkML + Streamlit")
+
+
+# Panel administrativo protegido por una clave independiente
+st.sidebar.subheader("Administracion")
+clave_admin = st.sidebar.text_input("Clave de administrador", type="password")
+if clave_admin:
+    with st.sidebar:
+        try:
+            r = requests.get(
+                os.getenv("API_BASE_URL", "http://127.0.0.1:8000") + "/api/admin",
+                headers={"X-API-Key": clave_admin}, timeout=15
+            )
+            if r.status_code in (401, 403):
+                st.error("Acceso administrativo no autorizado")
+            else:
+                r.raise_for_status()
+                info = r.json()
+                st.success("API operativa")
+                st.caption("Ambiente: " + info["ambiente"] + " | Historial acumulado")
+                st.metric("Peticiones", info["peticiones"])
+                st.metric("Consultas facturables", info["consultas_facturables"])
+                st.metric("Errores HTTP", info["errores_http"])
+                st.metric("Latencia p95 (ms)", info["p95_ms"] if info["p95_ms"] is not None else "Sin datos")
+                st.write("p50 / p99 (ms):", info["p50_ms"], "/", info["p99_ms"])
+                st.write("Modelo activo:", info["modelo_activo"].get("version_modelo", "Sin registro"))
+                for alerta in info["alertas"]:
+                    st.warning(alerta)
+                if not info["alertas"]:
+                    st.success("Sin alertas registradas")
+                st.divider()
+                st.subheader("FinOps")
+                rf = requests.get(
+                    os.getenv("API_BASE_URL", "http://127.0.0.1:8000") + "/api/admin/finops",
+                    headers={"X-API-Key": clave_admin}, timeout=15
+                )
+                rf.raise_for_status()
+                fin = rf.json()
+                st.caption(fin["mes"] + " | Estimacion de referencia, no factura")
+                st.metric("API hoy (MXN estimado)", f"${fin['api_hoy_estimado_mxn']:.6f}")
+                st.metric("API mes (MXN estimado)", f"${fin['api_mes_estimado_mxn']:.6f}")
+                unitario = fin["costo_unitario_facturable_mxn"]
+                st.metric("Costo directo por consulta (estimado)", f"${unitario:.8f}" if unitario is not None else "Sin datos")
+                st.metric("Presupuesto mensual (MXN)", f"${fin['presupuesto_mxn']:,.2f}")
+                st.caption("Gasto real registrado: " + (f"${fin['gasto_real_registrado_mes_mxn']:,.2f}" if fin['gasto_real_registrado_mes_mxn'] is not None else "No disponible"))
+                if fin["alerta_presupuesto"]:
+                    st.warning("Umbral de presupuesto alcanzado (importe parcial)")
+                else:
+                    st.info("Presupuesto: sin alerta por importes conocidos; cobertura incompleta.")
+                with st.expander("Costos por componente y cobertura"):
+                    st.dataframe(pd.DataFrame(fin["componentes"]), hide_index=True)
+                    st.caption(fin["limitacion"])
+                st.download_button("Descargar evidencia FinOps", data=json.dumps(fin, indent=2, ensure_ascii=False), file_name="finops_v1.json", mime="application/json")
+        except requests.RequestException:
+            st.error("No se pudo consultar el estado del sistema")

@@ -38,3 +38,18 @@ data/output/*
 
 # Excluir el archivo geográfico completo de 59 MB
 data/output/puntos_cluster_dashboard_final.csv
+
+# Archivos intermedios MLOps
+data/backups/
+data/releases/
+data/firms.sqlite3-*
+*.crc
+
+# Comprobantes de costos privados
+data/costos_reales.csv
+
+# Configuraciones y actualizadores locales
+.vscode/
+/actualizar_v1.py
+/actualizar_finops.py
+/preparar_validacion_v1.py

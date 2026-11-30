@@ -1,0 +1,54 @@
+{
+    "fecha": "2026-11-30T02:30:59.635501+00:00",
+    "version_modelo": "20261130_022242_885179",
+    "periodo_evaluado": "2025-12",
+    "tipo": "Evaluacion retrospectiva",
+    "registros": 9487,
+    "umbral": 0.5,
+    "deriva_detectada": false,
+    "variables": [
+        {
+            "variable": "latitude",
+            "media_entrenamiento": 20.405235898757198,
+            "media_actual": 20.56474762833355,
+            "diferencia_normalizada": 0.04404622179750723,
+            "deriva": false
+        },
+        {
+            "variable": "longitude",
+            "media_entrenamiento": -98.43952884965148,
+            "media_actual": -98.88477938336636,
+            "diferencia_normalizada": 0.06920781359375182,
+            "deriva": false
+        },
+        {
+            "variable": "brightness",
+            "media_entrenamiento": 333.03580630494247,
+            "media_actual": 328.7692558237584,
+            "diferencia_normalizada": 0.22806812460781448,
+            "deriva": false
+        },
+        {
+            "variable": "frp",
+            "media_entrenamiento": 8.812141052844312,
+            "media_actual": 7.685034257404828,
+            "diferencia_normalizada": 0.06716145965530985,
+            "deriva": false
+        },
+        {
+            "variable": "confidence_num",
+            "media_entrenamiento": 1.9378094372031929,
+            "media_actual": 2.012121850953937,
+            "diferencia_normalizada": 0.17752105623446632,
+            "deriva": false
+        },
+        {
+            "variable": "daynight_num",
+            "media_entrenamiento": 0.6464080024249773,
+            "media_actual": 0.57499736481501,
+            "diferencia_normalizada": 0.14936449134449026,
+            "deriva": false
+        }
+    ],
+    "recomendacion": "Mantener modelo bajo monitoreo"
+}

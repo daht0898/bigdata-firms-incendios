@@ -1,0 +1,32 @@
+[
+  {
+    "prueba": "Sin autenticacion",
+    "http": 401,
+    "correcta": true
+  },
+  {
+    "prueba": "Clave incorrecta",
+    "http": 401,
+    "correcta": true
+  },
+  {
+    "prueba": "Cliente sin permiso administrativo",
+    "http": 403,
+    "correcta": true
+  },
+  {
+    "prueba": "Cliente sin permiso FinOps",
+    "http": 403,
+    "correcta": true
+  },
+  {
+    "prueba": "Consulta de cuenta ajena",
+    "http": 403,
+    "correcta": true
+  },
+  {
+    "prueba": "Consulta de uso ajeno",
+    "http": 403,
+    "correcta": true
+  }
+]

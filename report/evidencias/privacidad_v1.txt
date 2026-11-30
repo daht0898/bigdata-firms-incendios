@@ -1,0 +1,10 @@
+=== COLUMNAS DEL DATASET ORIGINAL ===
+latitude,longitude,brightness,scan,track,acq_date,acq_time,satellite,instrument,confidence,version,bright_t31,frp,daynight,type
+=== COLUMNAS PUBLICADAS EN EL MAPA ===
+latitude,longitude,brightness,frp,confidence,daynight,acq_date,anio,mes,hora,cluster,riesgo
+=== ARCHIVOS PRIVADOS EXCLUIDOS DE GIT ===
+.env
+data/firms.sqlite3
+data/raw/
+data/processed/
+=== ARCHIVOS PRIVADOS RASTREADOS POR GIT ===

@@ -1,0 +1,1 @@
+{"class":"org.apache.spark.ml.feature.VectorAssembler","timestamp":1796004603676,"sparkVersion":"4.0.4","uid":"VectorAssembler_2d7ca910fa91","paramMap":{"outputCol":"features","inputCols":["latitude","longitude","brightness","frp","confidence_num","daynight_num"]},"defaultParamMap":{"outputCol":"VectorAssembler_2d7ca910fa91__output","handleInvalid":"error"}}
